@@ -1,0 +1,322 @@
+% ============================================================================
+% De la literatura al modelo -- Optimización, UNAL Bogotá, 2026-II
+% Compilar con pdflatex (IEEEtran conference, babel spanish). Si IEEEtran.cls no está
+% instalado se usa una clase de respaldo que imita el formato (solo para vista previa).
+% Antes de compilar en Overleaf: python scripts/gen_bib.py ya generó referencias.tex y anexo_matriz.tex.
+% ============================================================================
+\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}\newif\ifieeetran\ieeetrantrue}%
+{\documentclass[10pt,twocolumn]{article}\newif\ifieeetran\ieeetranfalse}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,graphicx,microtype,url}
+\usepackage{balance}
+\usepackage{cite}
+\ifieeetran
+  \IfFileExists{spanish.ldf}{\usepackage[spanish]{babel}\addto\captionsspanish{\renewcommand{\tablename}{Tabla}\renewcommand{\figurename}{Fig.}}}{}
+  \renewcommand{\IEEEkeywordsname}{Palabras clave}
+\else
+  \usepackage[letterpaper,left=0.75in,right=0.75in,top=0.75in,bottom=1in,columnsep=0.25in]{geometry}
+  \renewcommand{\abstractname}{Resumen}\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Tabla}
+  \renewcommand{\refname}{Referencias}
+  \sloppy\emergencystretch=2em\date{}
+  \providecommand{\IEEEauthorblockN}[1]{\textbf{#1}}
+  \providecommand{\IEEEauthorblockA}[1]{\\\small #1}
+  \newenvironment{IEEEkeywords}{\par\noindent\textit{Palabras clave}---}{\par}
+  \renewcommand{\thesection}{\Roman{section}}
+  \makeatletter
+  \renewcommand\section{\@startsection{section}{1}{\z@}{1.2ex plus .3ex}{0.8ex}{\centering\normalfont\small\scshape}}
+  \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.9ex plus .2ex}{0.5ex}{\normalfont\small\itshape}}
+  \renewcommand\thesubsection{\thesection.\Alph{subsection}}
+  \long\def\@makecaption#1#2{\vskip 4pt\small\centering #1. #2\par\vskip 4pt}
+  \makeatother
+\fi
+\hyphenation{Po-ké-mon Show-down Smo-gon re-cu-bri-mien-to}
+\newcommand{\dec}[1]{#1}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\graphicspath{{figuras/}}
+
+\begin{document}
+
+\title{Recomendación de equipos para Pok\'emon Champions VGC (Reglamento M-C):\\
+cobertura de amenazas y sinergia con programación entera y recocido simulado}
+
+\author{\IEEEauthorblockN{Brayan Camilo Gamba Herrera, Diego Alejandro Herrera Cortés y Luis Gabriel Peraza Muñoz}
+\IEEEauthorblockA{Optimización, Departamento de Ingeniería de Sistemas e Industrial\\
+Universidad Nacional de Colombia, sede Bogotá}}
+
+\maketitle
+
+\begin{abstract}
+Armar un equipo de seis Pokémon para el formato VGC dobles de Pokémon Champions (Reglamento M-C) es un problema combinatorio: con 287 candidatos hay más de $7\times10^{11}$ equipos posibles. Lo formulamos como un problema de cubrimiento máximo ponderado por las amenazas del metajuego, con un término cuadrático de sinergia y con las reglas del formato como restricciones (cláusula de especie, límite de megaevoluciones y objetos distintos). Los parámetros salen de estadísticas reales de Smogon (1,65 millones de batallas de octubre de 2026). El modelo se resuelve de forma exacta con programación lineal entera mixta (MILP, solver HiGHS) y de forma aproximada con recocido simulado; como referencia se usan una heurística voraz y, en la instancia pequeña, la enumeración exhaustiva. En 12 instancias reales de 30 a 287 candidatos, el MILP certificó el óptimo en 11 y no convergió con 287 candidatos y sinergia alta, porque su relajación lineal se vuelve muy fraccionaria. El recocido alcanzó el mejor valor conocido en todas las instancias, quedó en promedio a 0,75\,\% de él y tardó segundos por ejecución; la heurística voraz perdió entre 7,7\,\% y 49\,\% desde 100 candidatos. El equipo recomendado para octubre de 2026 es de estilo lluvia y se mantiene cuando la sinergia pesa lo suficiente ($\lambda\ge1$); cambia con el límite de megaevoluciones y al considerar un rival concreto. Estos resultados valen dentro del modelo: no se contrastaron con resultados de torneos.
+\end{abstract}
+
+\begin{IEEEkeywords}
+optimización combinatoria, cubrimiento máximo, programación entera mixta, recocido simulado, Pokémon VGC.
+\end{IEEEkeywords}
+
+\section{Introducción}
+En el formato competitivo VGC de Pokémon cada jugador inscribe un equipo de seis Pokémon, elige cuatro de ellos después de ver el equipo rival y combate en parejas. El equipo inscrito condiciona buena parte del resultado, y elegirlo no es fácil: en el Reglamento M-C de Pokémon Champions hay $n=287$ especies y formas legales, de modo que existen $\binom{287}{6}\approx7{,}4\times10^{11}$ equipos de seis aun antes de aplicar las reglas del formato. Si además se cuentan objetos, movimientos y estadísticas, un banco de pruebas reciente estima del orden de $10^{139}$ configuraciones de equipo \cite{angliss2026}.
+
+Los jugadores suelen resolver este problema con intuición y con las estadísticas públicas de uso. Aquí lo tratamos como un problema de optimización: elegir seis Pokémon que cubran bien las amenazas más frecuentes del metajuego y que, además, funcionen bien juntos. Buscamos responder tres preguntas: (i) ¿se puede formular el problema de modo que un solver exacto lo resuelva con un óptimo certificado?; (ii) ¿cuándo conviene un método exacto y cuándo una metaheurística?; y (iii) ¿qué tan estable es la recomendación frente a los parámetros del modelo y a las reglas del formato?
+
+Las contribuciones del trabajo son cuatro: un modelo entero mixto de cubrimiento máximo con sinergia cuadrática linealizada y con las reglas oficiales como restricciones; su parametrización con estadísticas reales de Smogon y con los datos del simulador Pokémon Showdown; una comparación experimental entre el solver exacto, el recocido simulado y una heurística voraz en 12 instancias reales, que incluye un análisis de la relajación lineal para explicar cuándo falla el método exacto; y un análisis de sensibilidad que mide el costo de cada regla, recomienda equipos frente a un rival concreto y calcula los precios sombra de las amenazas. El código, los datos y un cuaderno con todos los cálculos están en \url{https://github.com/LuisCW/Pokemon_Champions_VGC}.
+
+El resto del artículo se organiza así: la sección II revisa la literatura, la III formula el modelo, la IV describe los métodos, la V presenta resultados, la VI analiza la sensibilidad, la VII discute y la VIII concluye.
+
+\section{Trabajos relacionados}
+Agrupamos la literatura revisada por la idea que aporta a nuestro problema.
+
+\textbf{Pokémon: equipos y metajuego.} Reis et al.\ \cite{reis2024} enfrentan constructores de equipos con un agente que balancea el metajuego dentro de la VGC AI Competition; algunos constructores miran solo la fuerza individual y otros añaden sinergia, con optimización lineal o búsqueda evolutiva. La competencia se describe en \cite{reis2021}, y antes \cite{lee2017} había propuesto una competencia de agentes para un clon de Pokémon. VGC-Bench \cite{angliss2026} aporta registros de batallas humanas y protocolos para evaluar agentes, y deja la construcción de equipos como reto abierto. Saravanan y Guzdial \cite{saravanan2024} predicen el efecto de cambios de balance con un constructor de equipos basado en tasas de elección; Pendurkar et al.\ \cite{pendurkar2023} ajustan parámetros del juego para que el metajuego sea diverso y Hernandez et al.\ \cite{hernandez2020} para acercarlo a un meta deseado. En estos trabajos el equipo es sobre todo un insumo de la simulación o del balance; ninguno de los que revisamos plantea la recomendación como un modelo exacto con las reglas del formato como restricciones.
+
+\textbf{Recomendación de equipos con metaheurísticas.} En Pokémon GO, donde el equipo es de tres, Oliveira et al.\ \cite{oliveira2020} comparan búsqueda local iterada, un algoritmo genético y uno memético con las pruebas de Friedman y Nemenyi, y Guimarães et al.\ \cite{guimaraes2026} comparan seis metaheurísticas, entre ellas el recocido simulado, frente a 1.000 equipos rivales. Crane et al.\ \cite{crane2021} estudian cómo elegir un equipo frente a un meta observado sin quedar expuesto a contras. Estos trabajos evalúan los equipos con batallas simuladas o con la efectividad de tipos frente a un rival dado, y ninguno incluye un modelo exacto con el cual medir la calidad de la metaheurística.
+
+\textbf{Equipos y alineaciones en otros juegos.} Se han estudiado composiciones en StarCraft con optimización multiobjetivo \cite{wang2020}, en PES2018 con una función de cobertura submodular y un voraz refinado \cite{zeng2019} y mazos de HearthStone con algoritmos evolutivos \cite{garcia2018}, además de la recomendación de héroes en juegos MOBA \cite{chen2018,lee2022,hanke2017}. La cobertura de habilidades de Zeng et al.\ \cite{zeng2019} es la idea más cercana a la nuestra.
+
+\textbf{Programación matemática en deportes de fantasía.} Bonomo et al.\ \cite{bonomo2013} usan programación lineal entera con presupuesto, posiciones y un tope de jugadores por club; Becker y Sun \cite{becker2016} combinan predicción con optimización entera mixta, y Pantuso \cite{pantuso2017} usa programación estocástica para decidir la plantilla de un club. Son el antecedente metodológico más cercano a nuestras restricciones de composición.
+
+\textbf{Fundamentos de optimización.} El problema de cubrimiento máximo \cite{church1974,murray2016} elige $p$ instalaciones para cubrir la mayor demanda ponderada posible. Nuestro término de sinergia es cuadrático en variables binarias; con pesos unitarios corresponde a una mochila cuadrática \cite{pisinger2007,galli2025}, y lo linealizamos con la regla de Glover y Woolsey \cite{glover1974}. Bertsimas y Sim \cite{bertsimas2004} formalizan el compromiso entre la protección ante la incertidumbre y la calidad nominal; nuestro modo rival (sección VI) mide un compromiso parecido, aunque no es un modelo robusto en su sentido. Usamos además el recocido simulado \cite{kirkpatrick1983}, el solver HiGHS \cite{huangfu2018} y las pruebas no paramétricas recomendadas en \cite{derrac2011}.
+
+\textbf{Brecha.} En las fuentes revisadas no encontramos un modelo exacto para el VGC dobles que combine la cobertura ponderada por el metajuego con la sinergia y con las reglas del formato como restricciones, ni una comparación entre un solver exacto y el recocido simulado acompañada de un análisis de sensibilidad. Ese es el vacío que aborda este trabajo, sin descartar que exista algo parecido fuera de lo que revisamos.
+
+\section{Formulación del problema}
+\subsection{Conjuntos y parámetros}
+Sea $\mathcal I$ el conjunto de $n$ candidatos (especies o formas, incluidas las megaevoluciones), ordenados por uso, y $\mathcal J$ el de las $m$ amenazas, que son los $m$ Pokémon más usados. Sea $\mathcal G_g$ el grupo de candidatos con el mismo número de Pokédex y $\mathcal M\subset\mathcal I$ el conjunto de megaevoluciones. El equipo tiene $K=6$ miembros y a lo sumo $\mu$ megaevoluciones ($\mu=2$ por defecto: en una batalla solo una puede megaevolucionar, pero el equipo puede inscribir varias).
+
+\emph{Peso de las amenazas.} $\omega_j=(1-\alpha)\,u_j/\sum_{l\in\mathcal J}u_l$, con $u_j$ el uso observado. Con $\alpha>0$ se añaden columnas de un rival concreto $\mathcal R$, cada una con peso $\alpha/|\mathcal R|$ y con sus propios movimientos.
+
+\emph{Respuesta de $i$ ante la amenaza $j$.} Sea $e(\kappa,\mathrm{tipos}_i)$ el multiplicador de efectividad de un ataque de tipo $\kappa$ contra un Pokémon con los tipos de $i$. Con los movimientos más frecuentes de $j$ (frecuencia normalizada $\tilde p_{jm}$ y tipo $\kappa_m$) definimos la efectividad esperada $E_{ij}=\sum_m\tilde p_{jm}\,e(\kappa_m,\mathrm{tipos}_i)$ y la defensa $d_{ij}=\max(0,1-E_{ij}/2)$. La ofensa es $o_{ij}=\min\!\big(1,\tfrac12\max_{m\in D_i}e(\kappa_m,\mathrm{tipos}_j)\big)$, donde $D_i$ son los movimientos de daño que llevan al menos el 10\,\% de los conjuntos de $i$. La respuesta combina ambas:
+\begin{equation}
+a_{ij}=\beta\,d_{ij}+(1-\beta)\,o_{ij},\quad a_{ij}\leftarrow 0\ \text{si } a_{ij}<\tau,
+\end{equation}
+con $\beta=0{,}5$ y $\tau=0{,}75$ por defecto. La tabla de tipos es la del simulador Pokémon Showdown \cite{showdown}.
+
+\emph{Sinergia.} Sea $c_{ik}$ el número de veces que $k$ aparece como compañero de $i$, $w_i$ el total de $i$, $P(k\mid i)=c_{ik}/w_i$ y $P(k)$ el uso de $k$. La asociación $t_{ik}=P(k\mid i)-P(k)$ mide cuánto más aparece $k$ junto a $i$ de lo que aparecería por azar; se simetriza como $\hat s_{ik}=\tfrac12(t_{ik}+t_{ki})$ y se normaliza, $s_{ik}=\max(0,\hat s_{ik})/\max_{(i,k)}\max(0,\hat s_{ik})\in[0,1]$. Los pares de la misma especie tienen sinergia cero.
+
+\subsection{Modelo}
+Sean $x_i\in\{0,1\}$ (el candidato $i$ está en el equipo), $z_j\in[0,1]$ (cobertura de la amenaza $j$) y $y_{ik}\ge0$ (el par $i<k$ está en el equipo). El modelo (P) es
+\begin{align}
+\max\ & \sum_{j\in\mathcal J}\omega_j z_j+\frac{\lambda}{15}\sum_{i<k}s_{ik}\,y_{ik} \label{eq:obj}\\
+\text{s.a. }& \sum_{i\in\mathcal I}x_i=K \label{eq:K}\\
+& \sum_{i\in\mathcal G_g}x_i\le1\quad\forall g \label{eq:especie}\\
+& \sum_{i\in\mathcal M}x_i\le\mu \label{eq:mega}\\
+& r\,z_j\le\sum_{i\in\mathcal I}a_{ij}\,x_i\quad\forall j \label{eq:cob}\\
+& y_{ik}\le x_i,\ \ y_{ik}\le x_k\quad\forall i<k \label{eq:lin}\\
+& 0\le z_j\le1,\ \ y_{ik}\ge0,\ \ x_i\in\{0,1\}. \nonumber
+\end{align}
+El divisor 15 es el número de pares de un equipo de seis, de modo que la sinergia queda en $[0,1]$, igual que la cobertura. El parámetro $r$ es la \emph{redundancia}: una amenaza queda cubierta del todo cuando la suma de las respuestas del equipo alcanza $r$, y en el óptimo $z_j=\min\{1,\sum_i a_{ij}x_i/r\}$. Como $s_{ik}\ge0$ y se maximiza, basta con que $y_{ik}$ sea continua para que en el óptimo valga $x_ix_k$ \cite{glover1974}. Solo se crean variables $y_{ik}$ para los pares con $s_{ik}>0$.
+
+El modelo contiene dos casos particulares conocidos: con $\lambda=0$, $a_{ij}\in\{0,1\}$, $r=1$ y sin reglas es el problema de cubrimiento máximo \cite{church1974}, y con $\omega=0$ y pesos unitarios es una mochila cuadrática, que es NP-difícil \cite{pisinger2007,galli2025}. Por eso cabe esperar que el solver exacto escale mal en instancias grandes, y tiene sentido compararlo con heurísticas.
+
+\emph{Precios sombra.} Con $x$ fijo, la restricción (\ref{eq:cob}) de una amenaza no saturada ($z_j<1$) tiene variable dual $\pi_j=\omega_j/r$, y la de una saturada tiene $\pi_j=0$. Ese valor es lo que aumentaría $f$ por cada unidad adicional de respuesta contra $j$, así que indica qué amenazas le ``duelen'' más al equipo elegido.
+
+\subsection{Segunda etapa: objetos}
+La \emph{Item Clause} exige que los objetos sean distintos. Una vez elegido el equipo, asignamos a cada miembro uno de sus objetos más frecuentes, uno por Pokémon, maximizando la suma de las frecuencias de uso con el algoritmo húngaro, que es exacto; las megapiedras quedan fijas. Medimos la pérdida frente a darle a cada uno su objeto más frecuente.
+
+\section{Métodos de solución}
+\textbf{MILP.} Resolvemos (P) con \texttt{scipy.optimize.milp}, que llama a HiGHS \cite{huangfu2018}, con brecha relativa de $10^{-6}$ y un límite de 120 s. Elegimos SciPy en lugar de PuLP porque permite escribir el modelo en forma matricial sin dependencias adicionales y llama al mismo solver; la formulación es idéntica. Reportamos el estado, el tiempo y la brecha certificada.
+
+\textbf{Recocido simulado.} Una solución es un conjunto de seis candidatos. Un vecino reemplaza a un miembro por un no miembro, y los intercambios que violan (\ref{eq:especie}) o (\ref{eq:mega}) se descartan de inmediato, de modo que la búsqueda siempre recorre el espacio factible. La evaluación es incremental, en $O(m)$ por movimiento. Un empeoramiento $\Delta<0$ se acepta con probabilidad $e^{\Delta/T}$. La temperatura inicial se calibra para aceptar cerca del 80\,\% de los empeoramientos de una muestra de 300 vecinos; el enfriamiento es geométrico, $T\leftarrow0{,}95\,T$, con $6n$ movimientos por nivel, y la búsqueda se detiene tras 25 niveles sin mejora o al llegar a $10^{-3}T_0$. Cada ejecución parte de un equipo factible aleatorio, y se hacen 30 semillas por instancia.
+
+\emph{Calibración.} Elegimos esos valores en un piloto con tres instancias que no se usaron después en los experimentos (por ejemplo, $n=250$, $m=60$ y $\lambda=2{,}5$). Con enfriamiento de 0,95 y $3n$ movimientos por nivel, la brecha media frente al mejor valor conocido fue de 0,45\,\%; con $6n$ fue de 0\,\% en las 30 ejecuciones del piloto, a un costo cercano a 1 s. Con enfriamiento de 0,97 y 25 niveles de paciencia, el recocido se detenía demasiado pronto.
+
+\textbf{Voraz.} Parte de un equipo vacío y, seis veces, agrega el candidato factible que más aumenta $f$. Sirve como línea base y representa lo que haría un analista que elige uno a uno.
+
+\textbf{Enumeración.} Con $n=30$ hay $\binom{30}{6}=593.775$ combinaciones; las evaluamos todas con \textsc{numpy} y descartamos las que violan las reglas. Es la verificación independiente del MILP.
+
+\textbf{Comparación estadística.} Sobre las 12 instancias de escala creciente (sección V) aplicamos la prueba de Friedman y las de Wilcoxon por pares, como recomienda \cite{derrac2011}.
+
+\section{Resultados}
+\subsection{Datos y configuración}
+Usamos las estadísticas de uso de Smogon del formato \texttt{gen9championsvgc2026regmc} \cite{smogon} de octubre de 2026 con corte de calificación 1630 (1.649.648 batallas y 287 Pokémon registrados), y los datos de especies, tipos, movimientos y reglas del simulador Pokémon Showdown \cite{showdown}. Los parámetros por defecto son los de la sección III ($n=100$, $m=50$, $r=2$, $\tau=0{,}75$, $\beta=0{,}5$, $\lambda=1$, $\mu=2$). Todos los experimentos corrieron en un equipo de 2 núcleos con Python 3.13, NumPy 2.5.3 y SciPy 1.18.1 (HiGHS); los tiempos son de reloj de pared y dependen de ese equipo.
+
+\subsection{Validación del modelo}
+Con $n=30$ la enumeración evalúa los 593.775 equipos posibles, lo que permite verificar el MILP (Tabla~\ref{tab:valid}). Ambos dan el mismo valor óptimo en las seis configuraciones ($\lambda\in\{0,1,3\}$, $\mu\in\{1,2\}$); en cinco coincide también el equipo, y con $\lambda=0$ y $\mu=2$ hay dos equipos distintos con el mismo valor. Enumerar tarda de 0,4 a 0,7 s y el MILP de 0,02 a 0,15 s. La heurística voraz halla el óptimo en cuatro de las seis configuraciones, y el recocido lo halla en 23 a 30 de sus 30 ejecuciones, con una diferencia media con el óptimo de a lo sumo 0,3\,\%.
+
+\begin{table}[!t]
+\caption{Validación con $n=30$. ``Igual'' marca que MILP y enumeración dan el mismo valor; $t_{\mathrm E}$ y $t_{\mathrm M}$ son los tiempos (s) de la enumeración y del MILP; ``SA'' son las ejecuciones (de 30) del recocido que llegan al óptimo.}
+\label{tab:valid}
+\centering\scriptsize
+\input{tablas/tab_validacion}
+\end{table}
+
+\subsection{Comparación de métodos}
+La Tabla~\ref{tab:comp} y la Fig.~\ref{fig:escala} comparan los tres métodos en 12 instancias reales, con $n\in\{30,60,100,150,200,287\}$, $\lambda\in\{1,3\}$, $m=50$ y el resto de los parámetros por defecto. $|P|$ es el número de pares con sinergia positiva, es decir, de variables $y_{ik}$ del MILP.
+
+\begin{table*}[!t]
+\caption{Comparación de métodos en 12 instancias reales. ``Dif.'' es la diferencia porcentual con el mejor valor conocido (el mayor entre los tres métodos); ``hallan el mejor'' son las semillas (de 30) del recocido que alcanzan ese valor. $^\dagger$El MILP llegó al límite de tiempo: la brecha es (cota $-$ valor)/valor con cota 2,3006.}
+\label{tab:comp}
+\centering\scriptsize\setlength{\tabcolsep}{4.5pt}
+\input{tablas/tab_comparacion}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_escala}
+\caption{Escalamiento de los métodos con el número de candidatos $n$: (a) tiempo (para el recocido, por ejecución), (b) diferencia con el mejor valor conocido y (c) dispersión de las 30 semillas del recocido con $\lambda=3$.}
+\label{fig:escala}
+\end{figure*}
+
+\textbf{Exacto.} El MILP certificó el óptimo en 11 de las 12 instancias, con tiempos de 0,1 s ($n=30$) a 115 s ($n=287$ y $\lambda=1$, casi en el límite). Con $\lambda=3$ tarda 61 s con $n=200$ y no termina con $n=287$: a los 120 s su mejor solución vale 0,6407, un 70\,\% menos que el mejor valor conocido (2,1099), y su cota superior es 2,3006. El tiempo crece con fuerza tanto con $n$ como con $\lambda$.
+
+\textbf{Voraz.} Tarda menos de 0,02 s. Hasta $n=60$ es casi óptimo (diferencia menor de 0,1\,\%), pero desde $n=100$ pierde entre 7,7\,\% y 49\,\%. Con $n=287$ y $\lambda=3$ supera al MILP detenido (1,3639 frente a 0,6407).
+
+\textbf{Recocido.} Su diferencia media con el mejor valor conocido va de 0 a 2,0\,\% (0,75\,\% en promedio), y entre 27 y 30 de las 30 semillas alcanzan ese valor. En las 11 instancias donde el MILP certificó el óptimo, el recocido lo alcanzó con al menos una semilla. Una ejecución tarda de 0,1 a 1,6 s, y las 30 semillas con $n=287$ toman de 40 a 48 s, menos que el MILP detenido. En la instancia donde el MILP no converge, el mejor valor conocido (2,1099) es el del recocido y no está certificado. La Fig.~\ref{fig:sa} muestra la convergencia de una ejecución con $\lambda=1$: el mejor valor aparece en el nivel de temperatura 41 de 67 con $n=100$ y en el 51 de 77 con $n=287$; los 25 niveles finales corresponden a la paciencia de la regla de parada.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_sa}
+\caption{Convergencia del recocido (semilla 0, $\lambda=1$): mejor valor hallado en cada nivel de temperatura, como porcentaje del mejor valor conocido.}
+\label{fig:sa}
+\end{figure}
+
+\textbf{Pruebas estadísticas.} La prueba de Friedman rechaza que los tres métodos rindan igual ($\chi^2=7{,}28$, $k=3$, $N=12$, $p=0{,}026$). En las pruebas de Wilcoxon por pares, el recocido supera al voraz ($p=0{,}021$) y el MILP supera al recocido ($p=0{,}032$), aunque la diferencia media entre ambos es pequeña y se invierte con $n=287$ y $\lambda=3$. Entre el MILP y el voraz no hay diferencia significativa al 5\,\% ($p=0{,}067$), porque el MILP detenido pierde con el voraz en una instancia. Como las 12 instancias no son independientes (comparten metajuego, los conjuntos están anidados y hay dos valores de $\lambda$), los valores $p$ son orientativos.
+
+\textbf{Facilidad de uso.} La Tabla~\ref{tab:uso} resume el esfuerzo que exigió cada método. El MILP fue el más directo de escribir y de modificar: cada regla es una fila de la matriz de restricciones, no hay parámetros que calibrar y entrega una cota y precios sombra, aunque depende de un solver y su tiempo es difícil de anticipar. El recocido requirió más código (la evaluación incremental y la generación de vecinos factibles), seis parámetros y dos rondas de calibración, y cada regla nueva obliga a cambiar el chequeo de factibilidad del vecindario; a cambio, su tiempo es predecible y se controla con el número de semillas. El voraz es trivial de programar, pero no ofrece ninguna garantía.
+
+\begin{table}[!t]
+\caption{Facilidad de uso de los métodos en este proyecto (líneas de código del módulo correspondiente, sin contar el cálculo de parámetros compartido).}
+\label{tab:uso}
+\centering\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\columnwidth}>{\raggedright\arraybackslash}p{0.21\columnwidth}>{\raggedright\arraybackslash}p{0.24\columnwidth}>{\raggedright\arraybackslash}p{0.18\columnwidth}@{}}
+\toprule
+ & MILP & Recocido & Voraz \\
+\midrule
+Líneas de código & 91 & 117 & 37 \\
+Parámetros a calibrar & ninguno (límite de tiempo y brecha) & 6 ($T_0$, enfriamiento, movimientos por nivel, paciencia, $T_{\min}$, semillas) & ninguno \\
+Agregar una regla & una restricción lineal & cambiar el chequeo de vecinos y el arranque & cambiar el chequeo de factibilidad \\
+Garantía & óptimo certificado y cota & ninguna (30 semillas) & ninguna \\
+Información extra & precios sombra & historial de convergencia & --- \\
+Tiempo & difícil de anticipar (de 0,1 s a más de 120 s) & predecible (0,1 a 1,6 s por semilla) & menos de 0,02 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Equipo recomendado y costo de las reglas}
+Con los parámetros por defecto el MILP encuentra en 0,5 s el equipo formado por Archaludon, Pelipper, Golisopod-Mega, Grimmsnarl, Basculegion-F y Swampert-Mega, con $f=1{,}2699$ (cobertura 0,850 y sinergia 0,420). La segunda etapa no pierde nada: cada miembro lleva su objeto más frecuente (Leftovers, Sitrus Berry, Golisopite, Light Clay, Focus Sash y Swampertite) y todos son distintos, así que la \emph{Item Clause} no está activa. La ficha completa está en la Tabla~\ref{tab:ficha} (Anexo B).
+
+La Tabla~\ref{tab:reglas} mide el costo de cada regla resolviendo variantes del problema. La cláusula de especie no está activa: sin ella el óptimo es el mismo. El límite de megas sí lo está: con $\mu=1$ el objetivo baja 6,6\,\% y con $\mu=6$ sube 2,3\,\%. Cada lugar del equipo vale cerca de 7\,\% ($K=5$: $-7{,}6$\,\%; $K=7$: $+6{,}8$\,\%). Los seis Pokémon más usados que cumplen las reglas obtienen $f=0{,}756$, un 40,5\,\% menos que el óptimo, y la heurística voraz queda 7,7\,\% abajo. Todas estas diferencias son en el objetivo del modelo, no en tasa de victorias.
+
+\begin{table}[!t]
+\caption{Costo de las reglas y de las alternativas (base: $f=1{,}2699$). Los seis más usados son Sneasler, Rillaboom, Incineroar, Kingambit, Charizard-Mega-Y y Archaludon.}
+\label{tab:reglas}
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\input{tablas/tab_reglas}
+\end{table}
+
+\section{Análisis de sensibilidad}
+Variamos un parámetro a la vez desde la configuración base ($n=100$, $m=50$, $r=2$, $\tau=0{,}75$, $\beta=0{,}5$, $\lambda=1$, $\mu=2$, $\alpha=0$) y resolvimos cada variante con el MILP, que certificó el óptimo en todas (brecha inferior a $10^{-6}$ y a lo sumo 16 s). Para cada variante contamos cuántos Pokémon del equipo base dejan de estar en el equipo óptimo.
+
+\textbf{Peso de la sinergia.} La Tabla~\ref{tab:lambda} y la Fig.~\ref{fig:lambda} muestran que $\lambda$ es el parámetro que más mueve la decisión. Con $\lambda=0$ el equipo cubre más (0,933 frente a 0,850), pero casi no tiene sinergia (0,039 frente a 0,420), y cambian cuatro miembros. Con $\lambda$ entre 0,25 y 0,5 cambia uno (Annihilape reemplaza a Grimmsnarl), y desde $\lambda=1$ hasta $\lambda=3$ el equipo es el mismo. La transición ocurre entre 0,1 y 1; fuera de ese rango la recomendación es estable.
+
+\begin{table}[!t]
+\caption{Equipo óptimo según el peso de la sinergia $\lambda$ (cambios frente al equipo base; cobertura y sinergia en $[0,1]$).}
+\label{tab:lambda}
+\centering\scriptsize
+\input{tablas/tab_sens_lambda}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_lambda}
+\caption{Cobertura y sinergia del equipo óptimo según $\lambda$. Entre corchetes, los Pokémon que cambian frente al equipo con $\lambda=1$.}
+\label{fig:lambda}
+\end{figure}
+
+\textbf{Otros parámetros.} La Tabla~\ref{tab:otros} resume el resto. El número de amenazas $m$ (de 20 a 100) y el umbral $\tau$ (de 0 a 0,9) no cambian el equipo. Con $\tau=0{,}9$ la cobertura cae a 0,026 porque solo el 1,3\,\% de los pares candidato-amenaza supera el umbral, y el equipo lo decide entonces la sinergia. Algo parecido, en menor grado, ocurre con $\beta=0{,}75$: solo el 9\,\% de los pares supera $\tau$ (47\,\% con $\beta=0{,}25$ y 28\,\% en la base), la cobertura baja a 0,444 y Glimmora reemplaza a Grimmsnarl. Con $r=3$ también cambia un miembro (Corviknight entra por Grimmsnarl) y la cobertura baja a 0,747. El límite de megas sí importa: con $\mu=1$ Venusaur reemplaza a Swampert-Mega y $f$ baja 0,084, y con $\mu=6$ Raichu-Mega-X reemplaza a Grimmsnarl y $f$ sube 0,030. Con pocos candidatos ($n=30$) cambian dos miembros; el equipo es el mismo para $n$ entre 60 y 150, y con $n=200$ Greninja reemplaza a Grimmsnarl. Entre los 33 equipos óptimos de estas variaciones (la base se repite en cada barrido), Archaludon aparece en los 33, Golisopod-Mega en 31, Pelipper y Swampert-Mega en 30, Basculegion-F en 29 y Grimmsnarl en 24: Grimmsnarl es el miembro más sensible.
+
+\begin{table}[!t]
+\caption{Pokémon del equipo base que cambian al variar cada parámetro (valor: cambios). ``Núcleo'' es cuántos miembros están en todos los equipos del barrido.}
+\label{tab:otros}
+\centering\scriptsize
+\input{tablas/tab_sens_otros}
+\end{table}
+
+\textbf{Mes de los datos.} Con los datos de septiembre de 2026 (1.631.943 batallas, 294 candidatos y el mismo corte de 1630), el equipo óptimo comparte cuatro miembros con el de octubre (Archaludon, Pelipper, Grimmsnarl y Swampert-Mega); entran Charizard-Mega-Y y Venusaur, y salen Golisopod-Mega y Basculegion-F ($f=1{,}170$).
+
+\textbf{Modo rival.} Si se conoce el equipo rival, el parámetro $\alpha$ reparte el peso entre el metajuego y ese rival. Probamos tres rivales sintéticos, cada uno formado por un Pokémon ancla y sus cinco compañeros más frecuentes de especies distintas, con los cuatro movimientos más usados de cada uno. Según la Tabla~\ref{tab:rival}, el equipo base cubre el 94,3\,\% de un rival con ancla Sneasler, el 86,6\,\% de uno con ancla Charizard-Mega-Y y solo el 61,3\,\% de uno con ancla Archaludon, que es un espejo de lluvia. Con $\alpha=1$ la cobertura del rival sube a 1,000, 0,943 y 0,842, respectivamente. En los dos primeros casos la cobertura del metajuego también sube (a 0,869 y 0,889), porque el equipo base sacrifica cobertura a cambio de sinergia; en el espejo baja de 0,850 a 0,824. Con $\alpha=0{,}5$ solo cambia el equipo frente al espejo: entran Raichu-Mega-X y Ninetales, y salen Grimmsnarl y Swampert-Mega (la Tabla~\ref{tab:alpha}, en el Anexo B, da los equipos de cada caso). El modo rival usa el mismo modelo y no tiene costo computacional adicional.
+
+\begin{table}[!t]
+\caption{Cobertura del rival y del metajuego según el $\alpha$ con que se recomienda el equipo.}
+\label{tab:rival}
+\centering\scriptsize
+\input{tablas/tab_rival}
+\end{table}
+
+\textbf{Precios sombra.} Con el equipo base fijo, 25 de las 50 amenazas están saturadas ($z_j=1$) y tienen precio cero. La Tabla~\ref{tab:precios} lista las no saturadas con mayor $\pi_j=\omega_j/r$; estos valores coinciden con las variables duales que reporta HiGHS al resolver el problema en $z$ con el equipo fijo. Rillaboom y Kingambit son las brechas más valiosas, y la última columna indica qué candidato fuera del equipo (de una especie distinta a las de sus miembros) las respondería mejor. Es un indicador local: no garantiza que reemplazar a alguien por ese candidato mejore $f$, porque eso depende de lo que se pierda en cobertura y sinergia.
+
+\begin{table}[!t]
+\caption{Amenazas no saturadas con mayor precio sombra para el equipo base.}
+\label{tab:precios}
+\centering\scriptsize
+\input{tablas/tab_precios}
+\end{table}
+
+\section{Discusión}
+\textbf{Qué dice el modelo.} Desde $\lambda=1$ el equipo recomendado es estable frente al número de amenazas, al umbral $\tau$, a $r\le2$ y a $n$ entre 60 y 150, y su núcleo (Archaludon, Golisopod-Mega, Pelipper, Swampert-Mega y Basculegion-F) aparece en casi todas las variantes. Leído junto con la ficha, es un equipo de lluvia: Pelipper activa la lluvia con Drizzle, y Basculegion-F y Swampert-Mega tienen Swift Swim, que duplica su velocidad bajo la lluvia. Esto sugiere que el término de sinergia, construido con equipos reales, recoge la coordinación de una estrategia y no solo la cobertura de tipos: sin él ($\lambda=0$) el modelo arma un equipo de cobertura casi sin sinergia (0,039 frente a 0,420) y cambian cuatro miembros. Es nuestra interpretación de la ficha; no la validamos con resultados de torneos.
+
+La estabilidad frente a $\tau$ y $m$ tiene una explicación menos halagadora. Con $\tau=0{,}9$ casi ningún par candidato-amenaza supera el umbral (1,3\,\%), la cobertura se desploma a 0,026 y el equipo no cambia porque lo decide la sinergia. Que la recomendación no cambie no prueba que sea buena; solo muestra que el modelo es insensible en esa zona.
+
+\textbf{Cuándo usar cada método.} El MILP conviene cuando se quiere un óptimo certificado y precios sombra: resuelve $n=100$, el tamaño que usamos para recomendar, en menos de 1 s, y hasta $n=200$ en 61 s o menos. Su debilidad es la escala cuando la sinergia pesa mucho: con $n=287$ y $\lambda=3$ no convergió en 120 s y su mejor solución quedó por debajo de la del voraz (la causa se analiza más abajo). El recocido no certifica nada, pero fue robusto: quedó a 0,75\,\% del mejor valor conocido en promedio, lo alcanzó con al menos una semilla en todas las instancias y tarda segundos, así que es la opción para instancias grandes o para explorar rápido. El voraz no basta desde $n=100$. En la práctica proponemos usar el MILP y, si no converge en el tiempo disponible, correr el recocido con varias semillas. No probamos arrancar el MILP con la solución del recocido.
+
+\textbf{Frente a la literatura.} \emph{Sinergia.} Coincidimos con Reis et al.\ \cite{reis2024} y con los recomendadores para MOBA \cite{hanke2017,chen2018} en que un buen equipo no se arma solo con fuerza individual: quitar la sinergia ($\lambda=0$) cambia cuatro de los seis miembros. Diferimos en cómo se mide. Hanke y Chaimowicz \cite{hanke2017} extraen reglas de asociación de equipos ganadores y encuentran que la tasa de victoria es mejor criterio que el soporte, y Chen et al.\ \cite{chen2018} y Lee et al.\ \cite{lee2022} evalúan con predictores entrenados con resultados de partidas. Nuestra sinergia es co-ocurrencia, más cercana al soporte, porque las estadísticas de uso no registran victorias, la misma carencia de Pokémon Showdown que señalan Saravanan y Guzdial \cite{saravanan2024}. Por eso nuestra sinergia puede reproducir modas (limitación iii).
+
+\emph{Metaheurísticas.} Como en los trabajos sobre Pokémon GO \cite{oliveira2020,guimaraes2026}, una metaheurística produce equipos de buena calidad en segundos, y Guimarães et al.\ ubican al recocido entre los métodos más rápidos con calidad competitiva, que es lo mismo que observamos. La diferencia es que esos trabajos comparan metaheurísticas entre sí, sin un óptimo de referencia. Aquí el MILP certifica el óptimo en 11 de 12 instancias, de modo que podemos afirmar que el recocido queda en promedio a 0,75\,\% del óptimo, y no solo que es el mejor de los métodos probados. Además, sus equipos son de tres y se arman frente a un rival fijo, mientras que los nuestros son de seis y se arman frente a un metajuego.
+
+\emph{Voraz.} Zeng et al.\ \cite{zeng2019} usan un voraz refinado porque su cobertura de habilidades es submodular, y Crane et al.\ \cite{crane2021} proponen un voraz de cobertura para grupos pequeños de candidatos. Nuestro voraz, en cambio, pierde hasta 49\,\%. La diferencia sale de la estructura del modelo: el término de cobertura, $\sum_j\omega_j\min\{1,\sum_ia_{ij}x_i/r\}$, es submodular, pero la sinergia premia pares de miembros (es supermodular), y el voraz no ve el valor de un par hasta tener a sus dos miembros. Lo confirma que la pérdida crece con el peso de la sinergia: llega a 23\,\% con $\lambda=1$ y a 49\,\% con $\lambda=3$ (Tabla~\ref{tab:comp}).
+
+\emph{Exacto.} Como en los deportes de fantasía \cite{bonomo2013,becker2016}, la programación entera resuelve rápido un problema de composición con reglas lineales: con $n\le150$ el MILP tardó menos de 4 s con cualquier $\lambda$. La literatura de la mochila cuadrática \cite{pisinger2007,galli2025} advierte que la linealización estándar da cotas débiles, y lo comprobamos resolviendo la relajación lineal de (P) en las 12 instancias. Con $n\le150$ la cota de la raíz queda entre 1,4 y 5,3\,\% por encima del óptimo, con 8 a 14 variables $x_i$ fraccionarias; con $n=287$ y $\lambda=3$ queda 9,4\,\% arriba, con 244 de las 287 variables fraccionarias. Como la relajación se resuelve en menos de 6 s, el tiempo se va en ramificar: tras 120 s, HiGHS solo había bajado la cota de 2,3082 en la raíz a 2,3006. Esto explica que el MILP no converja en esa instancia y apunta a las formulaciones más fuertes que revisan esos trabajos.
+
+\emph{Tamaño, reglas y rival.} Como en el cubrimiento máximo \cite{church1974,murray2016}, cada lugar adicional aporta menos, aunque aquí el efecto es suave ($-7{,}6$\,\% con $K=5$ y $+6{,}8$\,\% con $K=7$). El modo rival reproduce en pequeño el compromiso entre protección y calidad nominal que formalizan Bertsimas y Sim \cite{bertsimas2004}: cubrir al máximo el espejo de lluvia ($\alpha=1$) cuesta 3,1\,\% de cobertura del metajuego, y frente a los otros dos rivales no cuesta nada. Por último, VGC-Bench \cite{angliss2026} deja abierta la construcción de equipos; nuestro modelo resuelve una versión estática de ese problema (elegir seis frente a un metajuego) y deja por fuera la elección de cuatro en la vista previa y el pilotaje del equipo.
+
+\textbf{Las reglas.} En estos datos la cláusula de especie y la de objetos no restringen el óptimo, así que podrían ignorarse al recomendar sin perder valor; el límite de megas y el tamaño del equipo sí tienen costo. La ventaja sobre copiar a los seis más usados (40\,\% en $f$) se mide con nuestra propia métrica y por tanto es circular: muestra que el modelo hace lo que le pedimos, no que el equipo gane más partidas.
+
+\textbf{Limitaciones.} (i) La cobertura usa tipos y movimientos frecuentes, sin simular batallas ni considerar velocidad, habilidades o clima. (ii) El uso mide popularidad, no fuerza, y la muestra es de jugadores con calificación de 1630 o más. (iii) La sinergia es co-ocurrencia y puede reproducir modas. (iv) $\tau$, $\beta$ y $r$ son decisiones de modelado sin datos para calibrarlas; la sensibilidad muestra su efecto, pero no cuál valor es el correcto. (v) Los rivales del modo rival son sintéticos. (vi) Solo probamos dos meses con un mismo corte; no probamos otros cortes de calificación ni validamos con torneos. (vii) Las 12 instancias de comparación comparten el metajuego, y los tiempos dependen del equipo de cómputo y del solver. (viii) El archivo del equipo en formato Showdown sigue el ejemplo de \texttt{poke-env} y no lo verificamos en el Teambuilder.
+
+\textbf{Trabajo futuro.} Validar las recomendaciones con registros de torneos, afinar $a_{ij}$ con simulación de batallas, probar el arranque en caliente del MILP con la solución del recocido y estudiar una formulación más fuerte del término de sinergia.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item El modelo de cubrimiento ponderado con sinergia linealizada y reglas del formato se puede resolver de forma exacta: el MILP coincide con la enumeración en las seis configuraciones de validación y certificó el óptimo en 11 de 12 instancias reales, en menos de 1 s con $n=100$ y en 61 s o menos hasta $n=200$.
+\item El límite del método exacto está en la sinergia: cuando pesa mucho y hay muchos candidatos, la relajación lineal se vuelve muy fraccionaria (244 de 287 variables con $\lambda=3$) y el MILP no cierra la brecha en 120 s.
+\item El recocido simulado es la alternativa robusta: queda en promedio a 0,75\,\% del mejor valor conocido y tarda menos de 2 s por ejecución. Donde el MILP no convergió ($n=287$, $\lambda=3$), el recocido promedió 2,0976 frente a 0,6407 del MILP detenido. La heurística voraz solo sirve como línea base: desde $n=100$ pierde entre 7,7\,\% y 49\,\%, porque no anticipa la sinergia entre pares.
+\item Para octubre de 2026 el equipo recomendado es de lluvia (Archaludon, Pelipper, Golisopod-Mega, Grimmsnarl, Basculegion-F y Swampert-Mega) y es estable para $\lambda\ge1$ y frente a $m$, $\tau$, $r\le2$ y $n$ entre 60 y 150. Cambia cuando la sinergia pesa poco ($\lambda<0{,}25$), con el límite de megas y al incluir un rival concreto; Grimmsnarl es el miembro más sensible.
+\item Las reglas cuestan poco: la cláusula de especie y la de objetos no están activas, limitar el equipo a una sola mega baja el objetivo 6,6\,\% y cada lugar del equipo vale cerca de 7\,\%.
+\item Los resultados valen dentro de nuestro modelo, que se basa en tipos y estadísticas de uso. Falta contrastarlo con resultados de torneos antes de afirmar que el equipo recomendado gana más.
+\end{enumerate}
+
+\balance
+\input{referencias}
+
+\clearpage\onecolumn
+\appendix
+\section*{Anexo A. Matriz de literatura}
+Cada fila resume una referencia de literatura citada en el artículo; las referencias de software y datos (\cite{showdown,smogon}) no llevan fila.
+
+\input{anexo_matriz}
+
+\section*{Anexo B. Código y reproducibilidad}
+Repositorio con el código, los datos, los resultados y este artículo: \url{https://github.com/LuisCW/Pokemon_Champions_VGC}. Contiene el paquete \texttt{champions\_opt} (modelo, MILP, recocido, voraz, enumeración y asignación de objetos), 27 pruebas automáticas (\texttt{pytest}), los datos de Smogon y de Pokémon Showdown usados, los \emph{scripts} que generan cada tabla y figura, y el cuaderno \texttt{notebooks/modelo\_vgc.ipynb}, que reproduce paso a paso la formulación, la validación, la comparación de métodos, la relajación lineal y la sensibilidad. Para reproducir los resultados:
+\begin{itemize}
+\item \texttt{pip install -r requirements.txt}
+\item \texttt{python scripts/run\_experimentos.py --datos oct1630=data/smogon/2026-10-1630.json sep1630=data/smogon/2026-09-1630.json}
+\item \texttt{python scripts/figuras.py}
+\item \texttt{python scripts/relajacion\_lp.py data/smogon/2026-10-1630.json} (relajación lineal de la sección VII)
+\end{itemize}
+
+\begin{table}[!ht]
+\caption{Ficha del equipo recomendado (octubre de 2026, parámetros por defecto): objeto, habilidad, naturaleza, Stat Points y movimientos más frecuentes de cada miembro.}
+\label{tab:ficha}
+\centering\scriptsize
+\input{tablas/tab_ficha}
+\end{table}
+
+\begin{table}[!ht]
+\caption{Equipo óptimo en modo rival (tres rivales sintéticos) según $\alpha$; ``Entran'' son los Pokémon que no estaban en el equipo base.}
+\label{tab:alpha}
+\centering\scriptsize
+\input{tablas/tab_sens_alpha}
+\end{table}
+
+\end{document}

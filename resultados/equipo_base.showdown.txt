@@ -1,0 +1,59 @@
+Archaludon @ Leftovers
+Ability: Stamina
+Level: 50
+EVs: 30 HP / 1 Def / 1 SpA / 19 SpD / 15 Spe
+Bold Nature
+- Electro Shot
+- Protect
+- Dragon Pulse
+- Flash Cannon
+
+Pelipper @ Sitrus Berry
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Hurricane
+- Weather Ball
+- Wide Guard
+- Tailwind
+
+Golisopod-Mega @ Golisopite
+Ability: Tough Claws
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Leech Life
+- Iron Head
+- Protect
+- Sucker Punch
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 50
+EVs: 29 HP / 22 Def / 15 SpD
+Sassy Nature
+- Parting Shot
+- Light Screen
+- Reflect
+- Spirit Break
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Muddy Water
+- Shadow Ball
+- Ice Beam
+- Protect
+
+Swampert-Mega @ Swampertite
+Ability: Swift Swim
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Protect
+- Wave Crash
+- Ice Punch
+- Earthquake

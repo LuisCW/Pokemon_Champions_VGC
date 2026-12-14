@@ -1,0 +1,15 @@
+# Copias de respaldo locales (no van al repositorio)
+respaldo_original/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX (archivos auxiliares)
+articulo/*.aux
+articulo/*.log
+articulo/*.out
+articulo/*.synctex.gz

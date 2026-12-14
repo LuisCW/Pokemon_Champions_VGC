@@ -1,0 +1,299 @@
+{
+ "entorno": {
+  "python": "3.13.18",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3",
+  "sistema": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "nucleos": 2,
+  "showdown_commit": "c7fa6f1",
+  "datos": {
+   "oct1630": {
+    "metagame": "gen9championsvgc2026regmc",
+    "corte": 1630,
+    "batallas": 1649648,
+    "pokemon": 287
+   }
+  },
+  "sa": {
+   "cooling": 0.95,
+   "per_level_mult": 6,
+   "patience": 25,
+   "niveles_por_n": 6
+  },
+  "lim_milp": 120.0,
+  "semillas": 30,
+  "base": {
+   "n": 100,
+   "m": 50,
+   "r": 2.0,
+   "tau": 0.75,
+   "beta": 0.5,
+   "lam": 1.0,
+   "alpha": 0.0,
+   "mu": 2
+  }
+ },
+ "rivales": {
+  "Sneasler": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "closecombat",
+     "direclaw",
+     "protect",
+     "fakeout"
+    ]
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "kowtowcleave",
+     "suckerpunch",
+     "ironhead",
+     "protect"
+    ]
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "fakeout",
+     "grassyglide",
+     "woodhammer",
+     "highhorsepower"
+    ]
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "lastrespects",
+     "aquajet",
+     "wavecrash",
+     "protect"
+    ]
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "fakeout",
+     "partingshot",
+     "flareblitz",
+     "darkestlariat"
+    ]
+   },
+   {
+    "species": "Floette-Mega",
+    "moves": [
+     "protect",
+     "dazzlinggleam",
+     "moonblast",
+     "calmmind"
+    ]
+   }
+  ],
+  "Charizard-Mega-Y": [
+   {
+    "species": "Charizard-Mega-Y",
+    "moves": [
+     "heatwave",
+     "protect",
+     "weatherball",
+     "solarbeam"
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "dragonclaw",
+     "rockslide",
+     "earthquake",
+     "stompingtantrum"
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "moves": [
+     "sludgebomb",
+     "protect",
+     "leafstorm",
+     "sleeppowder"
+    ]
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "trickroom",
+     "helpinghand",
+     "psychic",
+     "protect"
+    ]
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "kowtowcleave",
+     "suckerpunch",
+     "ironhead",
+     "protect"
+    ]
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "electroshot",
+     "protect",
+     "dragonpulse",
+     "flashcannon"
+    ]
+   }
+  ],
+  "Archaludon": [
+   {
+    "species": "Archaludon",
+    "moves": [
+     "electroshot",
+     "protect",
+     "dragonpulse",
+     "flashcannon"
+    ]
+   },
+   {
+    "species": "Pelipper",
+    "moves": [
+     "hurricane",
+     "weatherball",
+     "wideguard",
+     "tailwind"
+    ]
+   },
+   {
+    "species": "Golisopod-Mega",
+    "moves": [
+     "leechlife",
+     "ironhead",
+     "protect",
+     "suckerpunch"
+    ]
+   },
+   {
+    "species": "Charizard-Mega-Y",
+    "moves": [
+     "heatwave",
+     "protect",
+     "weatherball",
+     "solarbeam"
+    ]
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "closecombat",
+     "direclaw",
+     "protect",
+     "fakeout"
+    ]
+   },
+   {
+    "species": "Politoed",
+    "moves": [
+     "weatherball",
+     "protect",
+     "muddywater",
+     "icebeam"
+    ]
+   }
+  ]
+ },
+ "e1": [
+  {
+   "lam": 0.0,
+   "mu": 1,
+   "bf": 0.8726846957560971,
+   "milp": 0.8726846957560971,
+   "igual": true,
+   "mismo_equipo": true,
+   "t_bf": 0.4308017609999979,
+   "t_milp": 0.03293504399994163,
+   "greedy": 0.8557985561514626,
+   "sa_mejor": 0.8726846957560974,
+   "sa_media": 0.8707303398340899,
+   "sa_optimo": 24,
+   "factibles": 189924
+  },
+  {
+   "lam": 0.0,
+   "mu": 2,
+   "bf": 0.8780371803560332,
+   "milp": 0.8780371803560332,
+   "igual": true,
+   "mismo_equipo": false,
+   "t_bf": 0.8270102820000602,
+   "t_milp": 0.04522914100004982,
+   "greedy": 0.8780371803560332,
+   "sa_mejor": 0.8780371803560336,
+   "sa_media": 0.8756911491844791,
+   "sa_optimo": 23,
+   "factibles": 399228
+  },
+  {
+   "lam": 1.0,
+   "mu": 1,
+   "bf": 1.1934664102711827,
+   "milp": 1.1934664102711827,
+   "igual": true,
+   "mismo_equipo": true,
+   "t_bf": 0.5330183099999886,
+   "t_milp": 0.04340100599995367,
+   "greedy": 1.1934664102711827,
+   "sa_mejor": 1.1934664102711854,
+   "sa_media": 1.1913360642861848,
+   "sa_optimo": 29,
+   "factibles": 189924
+  },
+  {
+   "lam": 1.0,
+   "mu": 2,
+   "bf": 1.1934664102711827,
+   "milp": 1.1934664102711827,
+   "igual": true,
+   "mismo_equipo": true,
+   "t_bf": 0.6998479180000459,
+   "t_milp": 0.1446370350000734,
+   "greedy": 1.1934664102711827,
+   "sa_mejor": 1.1934664102711845,
+   "sa_media": 1.1908266850665576,
+   "sa_optimo": 28,
+   "factibles": 399228
+  },
+  {
+   "lam": 3.0,
+   "mu": 1,
+   "bf": 1.9296091188315976,
+   "milp": 1.9296091188315976,
+   "igual": true,
+   "mismo_equipo": true,
+   "t_bf": 0.3780781960000468,
+   "t_milp": 0.030554788000017652,
+   "greedy": 1.9296091188315976,
+   "sa_mejor": 1.9296091188316002,
+   "sa_media": 1.929609118831599,
+   "sa_optimo": 30,
+   "factibles": 189924
+  },
+  {
+   "lam": 3.0,
+   "mu": 2,
+   "bf": 1.93071316013445,
+   "milp": 1.93071316013445,
+   "igual": true,
+   "mismo_equipo": true,
+   "t_bf": 0.707467070000007,
+   "t_milp": 0.13150725900004545,
+   "greedy": 1.9296091188315976,
+   "sa_mejor": 1.9307131601344527,
+   "sa_media": 1.9253973779458307,
+   "sa_optimo": 28,
+   "factibles": 399228
+  }
+ ]
+}

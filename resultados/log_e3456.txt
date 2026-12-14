@@ -1,0 +1,6 @@
+SA: {'cooling': 0.95, 'per_level_mult': 6, 'patience': 25} niveles×n: 6
+E3 listo 87 s
+E4 listo
+E5 listo
+E6 listo
+TODO LISTO en 92 s

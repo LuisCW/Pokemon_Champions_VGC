@@ -1,0 +1,105 @@
+{
+ "grid": [
+  {
+   "enfriamiento": 0.9,
+   "niveles_por_n": 1,
+   "paciencia": 25,
+   "brecha_media": 1.849868758186404,
+   "brecha_peor": 21.25071579518856,
+   "tiempo": 0.15430226169999817
+  },
+  {
+   "enfriamiento": 0.9,
+   "niveles_por_n": 1,
+   "paciencia": 60,
+   "brecha_media": 1.849868758186404,
+   "brecha_peor": 21.25071579518856,
+   "tiempo": 0.19433625343333083
+  },
+  {
+   "enfriamiento": 0.9,
+   "niveles_por_n": 3,
+   "paciencia": 25,
+   "brecha_media": 1.2443984062721856,
+   "brecha_peor": 13.467989700019773,
+   "tiempo": 0.42068388709999455
+  },
+  {
+   "enfriamiento": 0.9,
+   "niveles_por_n": 3,
+   "paciencia": 60,
+   "brecha_media": 1.2443984062721856,
+   "brecha_peor": 13.467989700019773,
+   "tiempo": 0.5724665399666492
+  },
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 1,
+   "paciencia": 25,
+   "brecha_media": 2.383788405259978,
+   "brecha_peor": 22.594059192243634,
+   "tiempo": 0.19391116810001752
+  },
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 1,
+   "paciencia": 60,
+   "brecha_media": 1.0647408275481154,
+   "brecha_peor": 18.474235126419273,
+   "tiempo": 0.31330443119999624
+  },
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 3,
+   "paciencia": 25,
+   "brecha_media": 0.4489329900008137,
+   "brecha_peor": 13.467989700019706,
+   "tiempo": 0.5604247826333297
+  },
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 3,
+   "paciencia": 60,
+   "brecha_media": 0.4489329900008137,
+   "brecha_peor": 13.467989700019706,
+   "tiempo": 0.8573812622333321
+  },
+  {
+   "enfriamiento": 0.98,
+   "niveles_por_n": 1,
+   "paciencia": 25,
+   "brecha_media": 15.877200964514403,
+   "brecha_peor": 39.04477662433077,
+   "tiempo": 0.19860185743333428
+  },
+  {
+   "enfriamiento": 0.98,
+   "niveles_por_n": 1,
+   "paciencia": 60,
+   "brecha_media": 2.293187489334085,
+   "brecha_peor": 23.053673977895293,
+   "tiempo": 0.45196574513334253
+  },
+  {
+   "enfriamiento": 0.98,
+   "niveles_por_n": 3,
+   "paciencia": 25,
+   "brecha_media": 10.891654956844878,
+   "brecha_peor": 24.22882387614799,
+   "tiempo": 0.6028442786000066
+  },
+  {
+   "enfriamiento": 0.98,
+   "niveles_por_n": 3,
+   "paciencia": 60,
+   "brecha_media": 1.629014419106805,
+   "brecha_peor": 22.594059192243634,
+   "tiempo": 1.2320772238666526
+  }
+ ],
+ "elegido": {
+  "enfriamiento": 0.95,
+  "niveles_por_n": 3,
+  "paciencia": 25
+ }
+}

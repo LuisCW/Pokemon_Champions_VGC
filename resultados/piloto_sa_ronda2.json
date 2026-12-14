@@ -1,0 +1,57 @@
+{
+ "grid": [
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 3,
+   "paciencia": 25,
+   "brecha_media": 0.448932990000855,
+   "brecha_peor": 13.467989700019686,
+   "tiempo": 0.593100512566673
+  },
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 6,
+   "paciencia": 25,
+   "brecha_media": 1.758842274287098e-13,
+   "brecha_peor": 3.800053015166076e-13,
+   "tiempo": 1.1050962044666564
+  },
+  {
+   "enfriamiento": 0.95,
+   "niveles_por_n": 10,
+   "paciencia": 25,
+   "brecha_media": 1.6705173967612864e-13,
+   "brecha_peor": 4.4333951843604213e-13,
+   "tiempo": 1.8587110438333034
+  },
+  {
+   "enfriamiento": 0.97,
+   "niveles_por_n": 3,
+   "paciencia": 25,
+   "brecha_media": 6.115164708920395,
+   "brecha_peor": 33.28223631650247,
+   "tiempo": 0.6158619357666528
+  },
+  {
+   "enfriamiento": 0.97,
+   "niveles_por_n": 6,
+   "paciencia": 25,
+   "brecha_media": 4.0168127528080095,
+   "brecha_peor": 22.594059192243616,
+   "tiempo": 1.3055409138000225
+  },
+  {
+   "enfriamiento": 0.97,
+   "niveles_por_n": 10,
+   "paciencia": 25,
+   "brecha_media": 2.406022184304242,
+   "brecha_peor": 16.039684106037033,
+   "tiempo": 2.171565632866668
+  }
+ ],
+ "elegido": {
+  "enfriamiento": 0.95,
+  "niveles_por_n": 6,
+  "paciencia": 25
+ }
+}

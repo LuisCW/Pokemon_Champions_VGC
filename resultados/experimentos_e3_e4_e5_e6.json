@@ -1,0 +1,1639 @@
+{
+ "entorno": {
+  "python": "3.13.18",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3",
+  "sistema": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "nucleos": 2,
+  "showdown_commit": "c7fa6f1",
+  "datos": {
+   "oct1630": {
+    "metagame": "gen9championsvgc2026regmc",
+    "corte": 1630,
+    "batallas": 1649648,
+    "pokemon": 287
+   },
+   "sep1630": {
+    "metagame": "gen9championsvgc2026regmc",
+    "corte": 1630,
+    "batallas": 1631943,
+    "pokemon": 294
+   }
+  },
+  "sa": {
+   "cooling": 0.95,
+   "per_level_mult": 6,
+   "patience": 25,
+   "niveles_por_n": 6
+  },
+  "lim_milp": 120.0,
+  "semillas": 30,
+  "base": {
+   "n": 100,
+   "m": 50,
+   "r": 2.0,
+   "tau": 0.75,
+   "beta": 0.5,
+   "lam": 1.0,
+   "alpha": 0.0,
+   "mu": 2
+  }
+ },
+ "rivales": {
+  "Sneasler": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "closecombat",
+     "direclaw",
+     "protect",
+     "fakeout"
+    ]
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "kowtowcleave",
+     "suckerpunch",
+     "ironhead",
+     "protect"
+    ]
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "fakeout",
+     "grassyglide",
+     "woodhammer",
+     "highhorsepower"
+    ]
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "lastrespects",
+     "aquajet",
+     "wavecrash",
+     "protect"
+    ]
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "fakeout",
+     "partingshot",
+     "flareblitz",
+     "darkestlariat"
+    ]
+   },
+   {
+    "species": "Floette-Mega",
+    "moves": [
+     "protect",
+     "dazzlinggleam",
+     "moonblast",
+     "calmmind"
+    ]
+   }
+  ],
+  "Charizard-Mega-Y": [
+   {
+    "species": "Charizard-Mega-Y",
+    "moves": [
+     "heatwave",
+     "protect",
+     "weatherball",
+     "solarbeam"
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "dragonclaw",
+     "rockslide",
+     "earthquake",
+     "stompingtantrum"
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "moves": [
+     "sludgebomb",
+     "protect",
+     "leafstorm",
+     "sleeppowder"
+    ]
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "trickroom",
+     "helpinghand",
+     "psychic",
+     "protect"
+    ]
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "kowtowcleave",
+     "suckerpunch",
+     "ironhead",
+     "protect"
+    ]
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "electroshot",
+     "protect",
+     "dragonpulse",
+     "flashcannon"
+    ]
+   }
+  ],
+  "Archaludon": [
+   {
+    "species": "Archaludon",
+    "moves": [
+     "electroshot",
+     "protect",
+     "dragonpulse",
+     "flashcannon"
+    ]
+   },
+   {
+    "species": "Pelipper",
+    "moves": [
+     "hurricane",
+     "weatherball",
+     "wideguard",
+     "tailwind"
+    ]
+   },
+   {
+    "species": "Golisopod-Mega",
+    "moves": [
+     "leechlife",
+     "ironhead",
+     "protect",
+     "suckerpunch"
+    ]
+   },
+   {
+    "species": "Charizard-Mega-Y",
+    "moves": [
+     "heatwave",
+     "protect",
+     "weatherball",
+     "solarbeam"
+    ]
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "closecombat",
+     "direclaw",
+     "protect",
+     "fakeout"
+    ]
+   },
+   {
+    "species": "Politoed",
+    "moves": [
+     "weatherball",
+     "protect",
+     "muddywater",
+     "icebeam"
+    ]
+   }
+  ]
+ },
+ "e3": {
+  "base": {
+   "equipo": [
+    "Archaludon",
+    "Pelipper",
+    "Golisopod-Mega",
+    "Grimmsnarl",
+    "Basculegion-F",
+    "Swampert-Mega"
+   ],
+   "f": 1.2699322315697705,
+   "cob": 0.8499509307426296,
+   "sin": 6.299719512407114,
+   "t": 0.5663375649999125,
+   "brecha": 0.0
+  },
+  "lam": [
+   {
+    "valor": 0.0,
+    "equipo": [
+     "Archaludon",
+     "Swampert-Mega",
+     "Glimmora",
+     "Corviknight",
+     "Garchomp-Mega",
+     "Zoroark-Hisui"
+    ],
+    "f": 0.9334990404618543,
+    "cob": 0.9334990404618543,
+    "sin": 0.5890530223720658,
+    "t": 0.2645705169999246,
+    "brecha": 0.0,
+    "cambios": 4,
+    "entran": [
+     "Corviknight",
+     "Garchomp-Mega",
+     "Glimmora",
+     "Zoroark-Hisui"
+    ],
+    "salen": [
+     "Basculegion-F",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Pelipper"
+    ]
+   },
+   {
+    "valor": 0.05,
+    "equipo": [
+     "Archaludon",
+     "Golisopod-Mega",
+     "Annihilape",
+     "Swampert-Mega",
+     "Glimmora",
+     "Zoroark-Hisui"
+    ],
+    "f": 0.9355890506163689,
+    "cob": 0.9309086226002437,
+    "sin": 1.4041284048375808,
+    "t": 2.32285342199998,
+    "brecha": 0.0,
+    "cambios": 3,
+    "entran": [
+     "Annihilape",
+     "Glimmora",
+     "Zoroark-Hisui"
+    ],
+    "salen": [
+     "Basculegion-F",
+     "Grimmsnarl",
+     "Pelipper"
+    ]
+   },
+   {
+    "valor": 0.1,
+    "equipo": [
+     "Archaludon",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Annihilape",
+     "Glimmora",
+     "Absol-Mega-Z"
+    ],
+    "f": 0.9414677979177504,
+    "cob": 0.9288562394695261,
+    "sin": 1.8917337672336325,
+    "t": 2.725047987000039,
+    "brecha": 0.0,
+    "cambios": 3,
+    "entran": [
+     "Absol-Mega-Z",
+     "Annihilape",
+     "Glimmora"
+    ],
+    "salen": [
+     "Grimmsnarl",
+     "Pelipper",
+     "Swampert-Mega"
+    ]
+   },
+   {
+    "valor": 0.25,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Annihilape",
+     "Swampert-Mega"
+    ],
+    "f": 0.977325611215238,
+    "cob": 0.888730933579308,
+    "sin": 5.3156806581558,
+    "t": 1.403531699000041,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Annihilape"
+    ],
+    "salen": [
+     "Grimmsnarl"
+    ]
+   },
+   {
+    "valor": 0.5,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Annihilape",
+     "Swampert-Mega"
+    ],
+    "f": 1.065920288851168,
+    "cob": 0.888730933579308,
+    "sin": 5.3156806581558,
+    "t": 1.1527890929999103,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Annihilape"
+    ],
+    "salen": [
+     "Grimmsnarl"
+    ]
+   },
+   {
+    "valor": 1.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.4442156250000835,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 2.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.6899135323969114,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.3409904379999489,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 3.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 2.109894833224052,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.33767760799992175,
+    "brecha": 3.4374222334301378e-09,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   }
+  ],
+  "m": [
+   {
+    "valor": 20,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2898228644352805,
+    "cob": 0.8698415636081396,
+    "sin": 6.299719512407114,
+    "t": 0.49825074600005337,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 35,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2686666656472796,
+    "cob": 0.8486853648201388,
+    "sin": 6.299719512407114,
+    "t": 0.8407264909999412,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 50,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.5654584699999532,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 75,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2656051538424355,
+    "cob": 0.8456238530152947,
+    "sin": 6.299719512407114,
+    "t": 0.7857021099999884,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 100,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2639289391323079,
+    "cob": 0.843947638305167,
+    "sin": 6.299719512407114,
+    "t": 0.3278582920000872,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   }
+  ],
+  "r": [
+   {
+    "valor": 1.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.3749982365726563,
+    "cob": 0.9550169357455153,
+    "sin": 6.299719512407114,
+    "t": 1.7095116189999544,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 2.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.643648675999998,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 3.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Swampert-Mega",
+     "Corviknight"
+    ],
+    "f": 1.0903927878765545,
+    "cob": 0.7469317227282444,
+    "sin": 5.151915977224652,
+    "t": 0.2526316940000015,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Corviknight"
+    ],
+    "salen": [
+     "Grimmsnarl"
+    ]
+   }
+  ],
+  "tau": [
+   {
+    "valor": 0.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.419981300827141,
+    "cob": 0.9999999999999999,
+    "sin": 6.299719512407114,
+    "t": 1.651119891999997,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 0.5,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.419981300827141,
+    "cob": 0.9999999999999999,
+    "sin": 6.299719512407114,
+    "t": 3.625772850999965,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 0.6,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.369432400675251,
+    "cob": 0.9494510998481102,
+    "sin": 6.299719512407114,
+    "t": 2.5422791570001664,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 0.75,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.543334595000033,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 0.9,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 0.4461428407521117,
+    "cob": 0.026161539924970802,
+    "sin": 6.299719512407114,
+    "t": 5.219288206000101,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   }
+  ],
+  "beta": [
+   {
+    "valor": 0.25,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.3389039854911005,
+    "cob": 0.9189226846639597,
+    "sin": 6.299719512407114,
+    "t": 9.253516311999874,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 0.5,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.5612373080000452,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 0.75,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Swampert-Mega",
+     "Glimmora"
+    ],
+    "f": 0.7874641950948369,
+    "cob": 0.44400312994652674,
+    "sin": 5.151915977224652,
+    "t": 0.440781349999952,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Glimmora"
+    ],
+    "salen": [
+     "Grimmsnarl"
+    ]
+   }
+  ],
+  "mu": [
+   {
+    "valor": 1,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Venusaur",
+     "Grimmsnarl",
+     "Basculegion-F"
+    ],
+    "f": 1.1859267453656912,
+    "cob": 0.8360412918859087,
+    "sin": 5.248281802196736,
+    "t": 0.7904554800002188,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Venusaur"
+    ],
+    "salen": [
+     "Swampert-Mega"
+    ]
+   },
+   {
+    "valor": 2,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.5677622969999447,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 6,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Raichu-Mega-X",
+     "Swampert-Mega"
+    ],
+    "f": 1.2997195936687636,
+    "cob": 0.8546363072487967,
+    "sin": 6.676249296299504,
+    "t": 0.20522163500004353,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Raichu-Mega-X"
+    ],
+    "salen": [
+     "Grimmsnarl"
+    ]
+   }
+  ],
+  "n": [
+   {
+    "valor": 30,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Politoed",
+     "Venusaur",
+     "Grimmsnarl"
+    ],
+    "f": 1.1934664102711827,
+    "cob": 0.8253950559909752,
+    "sin": 5.5210703142031115,
+    "t": 0.19490819900011047,
+    "brecha": 0.0,
+    "cambios": 2,
+    "entran": [
+     "Politoed",
+     "Venusaur"
+    ],
+    "salen": [
+     "Basculegion-F",
+     "Swampert-Mega"
+    ]
+   },
+   {
+    "valor": 60,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.12137652399997023,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 100,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 0.5581703850000395,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 150,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "t": 3.217820986000106,
+    "brecha": 0.0,
+    "cambios": 0,
+    "entran": [],
+    "salen": []
+   },
+   {
+    "valor": 200,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Swampert-Mega",
+     "Greninja"
+    ],
+    "f": 1.2778313723656631,
+    "cob": 0.9088682334486081,
+    "sin": 5.534447083755825,
+    "t": 17.387603057999968,
+    "brecha": 0.0,
+    "cambios": 1,
+    "entran": [
+     "Greninja"
+    ],
+    "salen": [
+     "Grimmsnarl"
+    ]
+   }
+  ],
+  "alpha": [
+   {
+    "ancla": "Sneasler",
+    "alpha": 0.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "cambios": 0,
+    "rival": [
+     "Sneasler",
+     "Kingambit",
+     "Rillaboom",
+     "Basculegion",
+     "Incineroar",
+     "Floette-Mega"
+    ]
+   },
+   {
+    "ancla": "Sneasler",
+    "alpha": 0.5,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.3163109328651226,
+    "cob": 0.8963296320379817,
+    "sin": 6.299719512407114,
+    "cambios": 0,
+    "rival": [
+     "Sneasler",
+     "Kingambit",
+     "Rillaboom",
+     "Basculegion",
+     "Incineroar",
+     "Floette-Mega"
+    ]
+   },
+   {
+    "ancla": "Sneasler",
+    "alpha": 1.0,
+    "equipo": [
+     "Sneasler",
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.3644487171994335,
+    "cob": 0.9999999999999999,
+    "sin": 5.4667307579915025,
+    "cambios": 1,
+    "rival": [
+     "Sneasler",
+     "Kingambit",
+     "Rillaboom",
+     "Basculegion",
+     "Incineroar",
+     "Floette-Mega"
+    ]
+   },
+   {
+    "ancla": "Charizard-Mega-Y",
+    "alpha": 0.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "cambios": 0,
+    "rival": [
+     "Charizard-Mega-Y",
+     "Garchomp",
+     "Venusaur",
+     "Farigiraf",
+     "Kingambit",
+     "Archaludon"
+    ]
+   },
+   {
+    "ancla": "Charizard-Mega-Y",
+    "alpha": 0.5,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.278116488420678,
+    "cob": 0.8581351875935371,
+    "sin": 6.299719512407114,
+    "cambios": 0,
+    "rival": [
+     "Charizard-Mega-Y",
+     "Garchomp",
+     "Venusaur",
+     "Farigiraf",
+     "Kingambit",
+     "Archaludon"
+    ]
+   },
+   {
+    "ancla": "Charizard-Mega-Y",
+    "alpha": 1.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Annihilape",
+     "Swampert-Mega"
+    ],
+    "f": 1.2970870438770532,
+    "cob": 0.9427083333333333,
+    "sin": 5.3156806581558,
+    "cambios": 1,
+    "rival": [
+     "Charizard-Mega-Y",
+     "Garchomp",
+     "Venusaur",
+     "Farigiraf",
+     "Kingambit",
+     "Archaludon"
+    ]
+   },
+   {
+    "ancla": "Archaludon",
+    "alpha": 0.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "f": 1.2699322315697705,
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114,
+    "cambios": 0,
+    "rival": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Charizard-Mega-Y",
+     "Sneasler",
+     "Politoed"
+    ]
+   },
+   {
+    "ancla": "Archaludon",
+    "alpha": 0.5,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Raichu-Mega-X",
+     "Ninetales"
+    ],
+    "f": 1.1800779916831095,
+    "cob": 0.8330253156169654,
+    "sin": 5.205790140992162,
+    "cambios": 2,
+    "rival": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Charizard-Mega-Y",
+     "Sneasler",
+     "Politoed"
+    ]
+   },
+   {
+    "ancla": "Archaludon",
+    "alpha": 1.0,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Raichu-Mega-X",
+     "Ninetales"
+    ],
+    "f": 1.189066564955033,
+    "cob": 0.8420138888888887,
+    "sin": 5.205790140992162,
+    "cambios": 2,
+    "rival": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Charizard-Mega-Y",
+     "Sneasler",
+     "Politoed"
+    ]
+   }
+  ],
+  "datos": [
+   {
+    "etiqueta": "sep1630",
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Charizard-Mega-Y",
+     "Grimmsnarl",
+     "Swampert-Mega",
+     "Venusaur"
+    ],
+    "f": 1.170077265295569,
+    "cambios": 2,
+    "batallas": 1631943,
+    "corte": 1630
+   }
+  ]
+ },
+ "e4": {
+  "optimo": {
+   "f": 1.2699322315697705,
+   "equipo": [
+    "Archaludon",
+    "Pelipper",
+    "Golisopod-Mega",
+    "Grimmsnarl",
+    "Basculegion-F",
+    "Swampert-Mega"
+   ]
+  },
+  "sin_especie": {
+   "f": 1.2699322315697705,
+   "equipo": [
+    "Archaludon",
+    "Pelipper",
+    "Golisopod-Mega",
+    "Grimmsnarl",
+    "Basculegion-F",
+    "Swampert-Mega"
+   ],
+   "repite": false
+  },
+  "sin_megas": {
+   "f": 1.2997195936687636,
+   "equipo": [
+    "Archaludon",
+    "Pelipper",
+    "Golisopod-Mega",
+    "Basculegion-F",
+    "Raichu-Mega-X",
+    "Swampert-Mega"
+   ]
+  },
+  "mu1": {
+   "f": 1.1859267453656912,
+   "equipo": [
+    "Archaludon",
+    "Pelipper",
+    "Golisopod-Mega",
+    "Venusaur",
+    "Grimmsnarl",
+    "Basculegion-F"
+   ]
+  },
+  "K": {
+   "5": {
+    "f": 1.173798340727185,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "cob": 0.8303372755788748,
+    "sin": 5.151915977224652
+   },
+   "6": {
+    "f": 1.2699322315697705,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "cob": 0.8499509307426296,
+    "sin": 6.299719512407114
+   },
+   "7": {
+    "f": 1.3558114377991248,
+    "equipo": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Venusaur",
+     "Grimmsnarl",
+     "Basculegion-F",
+     "Swampert-Mega"
+    ],
+    "cob": 0.8965243315598524,
+    "sin": 6.889306593589085
+   }
+  },
+  "top6_uso": {
+   "f": 0.7559546413628961,
+   "equipo": [
+    "Sneasler",
+    "Rillaboom",
+    "Incineroar",
+    "Kingambit",
+    "Charizard-Mega-Y",
+    "Archaludon"
+   ]
+  },
+  "voraz": {
+   "f": 1.172762553131171,
+   "equipo": [
+    "Archaludon",
+    "Pelipper",
+    "Golisopod-Mega",
+    "Politoed",
+    "Basculegion-F",
+    "Absol-Mega-Z"
+   ]
+  }
+ },
+ "e5": {
+  "rival": [
+   {
+    "ancla": "Sneasler",
+    "rival": [
+     "Sneasler",
+     "Kingambit",
+     "Rillaboom",
+     "Basculegion",
+     "Incineroar",
+     "Floette-Mega"
+    ],
+    "meta (α=0)": {
+     "cob_rival": 0.9427083333333333,
+     "cob_meta": 0.8499509307426296,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Grimmsnarl",
+      "Basculegion-F",
+      "Swampert-Mega"
+     ]
+    },
+    "α=0.5": {
+     "cob_rival": 0.9427083333333333,
+     "cob_meta": 0.8499509307426296,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Grimmsnarl",
+      "Basculegion-F",
+      "Swampert-Mega"
+     ]
+    },
+    "α=1.0": {
+     "cob_rival": 0.9999999999999999,
+     "cob_meta": 0.8687984980534589,
+     "equipo": [
+      "Sneasler",
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Basculegion-F",
+      "Swampert-Mega"
+     ]
+    }
+   },
+   {
+    "ancla": "Charizard-Mega-Y",
+    "rival": [
+     "Charizard-Mega-Y",
+     "Garchomp",
+     "Venusaur",
+     "Farigiraf",
+     "Kingambit",
+     "Archaludon"
+    ],
+    "meta (α=0)": {
+     "cob_rival": 0.8663194444444443,
+     "cob_meta": 0.8499509307426296,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Grimmsnarl",
+      "Basculegion-F",
+      "Swampert-Mega"
+     ]
+    },
+    "α=0.5": {
+     "cob_rival": 0.8663194444444443,
+     "cob_meta": 0.8499509307426296,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Grimmsnarl",
+      "Basculegion-F",
+      "Swampert-Mega"
+     ]
+    },
+    "α=1.0": {
+     "cob_rival": 0.9427083333333333,
+     "cob_meta": 0.888730933579308,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Basculegion-F",
+      "Annihilape",
+      "Swampert-Mega"
+     ]
+    }
+   },
+   {
+    "ancla": "Archaludon",
+    "rival": [
+     "Archaludon",
+     "Pelipper",
+     "Golisopod-Mega",
+     "Charizard-Mega-Y",
+     "Sneasler",
+     "Politoed"
+    ],
+    "meta (α=0)": {
+     "cob_rival": 0.6128472222222222,
+     "cob_meta": 0.8499509307426296,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Grimmsnarl",
+      "Basculegion-F",
+      "Swampert-Mega"
+     ]
+    },
+    "α=0.5": {
+     "cob_rival": 0.8420138888888887,
+     "cob_meta": 0.8240367423450419,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Basculegion-F",
+      "Raichu-Mega-X",
+      "Ninetales"
+     ]
+    },
+    "α=1.0": {
+     "cob_rival": 0.8420138888888887,
+     "cob_meta": 0.8240367423450419,
+     "equipo": [
+      "Archaludon",
+      "Pelipper",
+      "Golisopod-Mega",
+      "Basculegion-F",
+      "Raichu-Mega-X",
+      "Ninetales"
+     ]
+    }
+   }
+  ],
+  "precios": [
+   {
+    "amenaza": "Rillaboom",
+    "omega": 0.06727251496045705,
+    "z": 0.8428859210698582,
+    "precio": 0.033636257480228526,
+    "mejor_candidato": "Corviknight"
+   },
+   {
+    "amenaza": "Kingambit",
+    "omega": 0.05043352127158563,
+    "z": 0.7780189962351456,
+    "precio": 0.025216760635792815,
+    "mejor_candidato": "Pawmot"
+   },
+   {
+    "amenaza": "Charizard-Mega-Y",
+    "omega": 0.040896549472474245,
+    "z": 0.837944299679656,
+    "precio": 0.020448274736237122,
+    "mejor_candidato": "Glimmora"
+   },
+   {
+    "amenaza": "Farigiraf",
+    "omega": 0.03188522098419002,
+    "z": 0.8593500094689608,
+    "precio": 0.01594261049209501,
+    "mejor_candidato": "Hydreigon"
+   },
+   {
+    "amenaza": "Indeedee-F",
+    "omega": 0.029707388102704894,
+    "z": 0.8505776831190355,
+    "precio": 0.014853694051352447,
+    "mejor_candidato": "Absol-Mega-Z"
+   },
+   {
+    "amenaza": "Pelipper",
+    "omega": 0.029161878822968043,
+    "z": 0.435893731105482,
+    "precio": 0.014580939411484022,
+    "mejor_candidato": "Gholdengo"
+   },
+   {
+    "amenaza": "Raichu-Mega-Y",
+    "omega": 0.02643107508715081,
+    "z": 0.8128609220874596,
+    "precio": 0.013215537543575405,
+    "mejor_candidato": "Gliscor"
+   },
+   {
+    "amenaza": "Floette-Mega",
+    "omega": 0.025088730242261797,
+    "z": 0.8129035144216465,
+    "precio": 0.012544365121130899,
+    "mejor_candidato": "Metagross-Mega"
+   }
+  ],
+  "saturadas": 25,
+  "amenazas": 50
+ },
+ "e6": {
+  "hoja": [
+   {
+    "pokemon": "Archaludon",
+    "tipos": [
+     "Steel",
+     "Dragon"
+    ],
+    "objeto": "Leftovers",
+    "objeto_favorito": "Leftovers",
+    "habilidad": "Stamina",
+    "naturaleza": "Bold",
+    "stat_points": {
+     "HP": 30,
+     "Atk": 0,
+     "Def": 1,
+     "SpA": 1,
+     "SpD": 19,
+     "Spe": 15
+    },
+    "movimientos": [
+     "Electro Shot",
+     "Protect",
+     "Dragon Pulse",
+     "Flash Cannon"
+    ],
+    "uso": 0.20469400000000001
+   },
+   {
+    "pokemon": "Pelipper",
+    "tipos": [
+     "Water",
+     "Flying"
+    ],
+    "objeto": "Sitrus Berry",
+    "objeto_favorito": "Sitrus Berry",
+    "habilidad": "Drizzle",
+    "naturaleza": "Modest",
+    "stat_points": {
+     "HP": 2,
+     "Atk": 0,
+     "Def": 0,
+     "SpA": 32,
+     "SpD": 0,
+     "Spe": 32
+    },
+    "movimientos": [
+     "Hurricane",
+     "Weather Ball",
+     "Wide Guard",
+     "Tailwind"
+    ],
+    "uso": 0.153986
+   },
+   {
+    "pokemon": "Golisopod-Mega",
+    "tipos": [
+     "Bug",
+     "Steel"
+    ],
+    "objeto": "Golisopite",
+    "objeto_favorito": "Golisopite",
+    "habilidad": "Tough Claws",
+    "naturaleza": "Adamant",
+    "stat_points": {
+     "HP": 32,
+     "Atk": 32,
+     "Def": 0,
+     "SpA": 0,
+     "SpD": 2,
+     "Spe": 0
+    },
+    "movimientos": [
+     "Leech Life",
+     "Iron Head",
+     "Protect",
+     "Sucker Punch"
+    ],
+    "uso": 0.11164529999999999
+   },
+   {
+    "pokemon": "Grimmsnarl",
+    "tipos": [
+     "Dark",
+     "Fairy"
+    ],
+    "objeto": "Light Clay",
+    "objeto_favorito": "Light Clay",
+    "habilidad": "Prankster",
+    "naturaleza": "Sassy",
+    "stat_points": {
+     "HP": 29,
+     "Atk": 0,
+     "Def": 22,
+     "SpA": 0,
+     "SpD": 15,
+     "Spe": 0
+    },
+    "movimientos": [
+     "Parting Shot",
+     "Light Screen",
+     "Reflect",
+     "Spirit Break"
+    ],
+    "uso": 0.0692304
+   },
+   {
+    "pokemon": "Basculegion-F",
+    "tipos": [
+     "Water",
+     "Ghost"
+    ],
+    "objeto": "Focus Sash",
+    "objeto_favorito": "Focus Sash",
+    "habilidad": "Swift Swim",
+    "naturaleza": "Modest",
+    "stat_points": {
+     "HP": 2,
+     "Atk": 0,
+     "Def": 0,
+     "SpA": 32,
+     "SpD": 0,
+     "Spe": 32
+    },
+    "movimientos": [
+     "Muddy Water",
+     "Shadow Ball",
+     "Ice Beam",
+     "Protect"
+    ],
+    "uso": 0.0565067
+   },
+   {
+    "pokemon": "Swampert-Mega",
+    "tipos": [
+     "Water",
+     "Ground"
+    ],
+    "objeto": "Swampertite",
+    "objeto_favorito": "Swampertite",
+    "habilidad": "Swift Swim",
+    "naturaleza": "Adamant",
+    "stat_points": {
+     "HP": 2,
+     "Atk": 32,
+     "Def": 0,
+     "SpA": 0,
+     "SpD": 0,
+     "Spe": 32
+    },
+    "movimientos": [
+     "Protect",
+     "Wave Crash",
+     "Ice Punch",
+     "Earthquake"
+    ],
+    "uso": 0.0408473
+   }
+  ],
+  "costo_regla_objetos": 0.0,
+  "objetos": {
+   "Archaludon": "leftovers",
+   "Pelipper": "sitrusberry",
+   "Golisopod-Mega": "golisopite",
+   "Grimmsnarl": "lightclay",
+   "Basculegion-F": "focussash",
+   "Swampert-Mega": "swampertite"
+  },
+  "favoritos": {
+   "Archaludon": "leftovers",
+   "Pelipper": "sitrusberry",
+   "Golisopod-Mega": "golisopite",
+   "Grimmsnarl": "lightclay",
+   "Basculegion-F": "focussash",
+   "Swampert-Mega": "swampertite"
+  }
+ }
+}

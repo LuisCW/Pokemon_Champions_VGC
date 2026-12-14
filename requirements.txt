@@ -1,0 +1,9 @@
+numpy>=1.26
+scipy>=1.11        # scipy.optimize.milp (HiGHS) resuelve el modelo exacto
+pandas>=2.0
+matplotlib>=3.8    # figuras del artículo
+pytest>=8.0        # pruebas
+# Opcionales (no se usaron en los resultados del artículo):
+# pulp, highspy
+# Para abrir notebooks/modelo_vgc.ipynb (opcional):
+# notebook
